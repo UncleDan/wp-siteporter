@@ -1,0 +1,59 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: wp
+        ports:
+          - 3306:3306
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: "7.4"
+            wordpress: "6.0"
+          - php: "7.4"
+            wordpress: latest
+          - php: "8.4"
+            wordpress: latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, openssl, zlib, zip, mbstring, curl
+          tools: wp-cli
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: Install WordPress
+        run: |
+          mkdir "$RUNNER_TEMP/wp" && cd "$RUNNER_TEMP/wp"
+          wp core download --version=${{ matrix.wordpress }}
+          wp config create --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1:3306
+          wp core install --url=http://localhost --title=Test --admin_user=admin --admin_password=admin --admin_email=admin@example.org --skip-email
+      - name: PHPUnit
+        run: WP_PATH="$RUNNER_TEMP/wp" vendor/bin/phpunit
+
+  engine:
+    name: Same engine as the Moodle plugin
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wp-siteporter
+      - uses: actions/checkout@v4
+        with:
+          repository: UncleDan/moodle-tool_siteporter
+          path: moodle-tool_siteporter
+      - run: php wp-siteporter/tools/sync.php moodle-tool_siteporter --check

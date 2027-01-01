@@ -1,0 +1,17 @@
+.siteporter h3 { margin-top: 1.5rem; }
+.siteporter form:not(.siteporter-inline) { max-width: 40rem; }
+.siteporter p > label:not(.siteporter-choice) { display: block; font-weight: 600; }
+.siteporter input[type=text], .siteporter input[type=password], .siteporter textarea, .siteporter select { width: 100%; max-width: 40rem; }
+.siteporter input[type=number], .siteporter input[type=time] { width: 8rem; }
+.siteporter small { display: block; }
+.siteporter td small { display: inline; }
+.siteporter td small + br { display: inline; }
+.siteporter summary { cursor: pointer; font-weight: 600; padding: .4rem 0; }
+.siteporter fieldset { margin: 0 0 1rem; }
+.siteporter legend { font-weight: 600; font-size: inherit; margin: 0; }
+.siteporter-choice { display: block; padding: .15rem 0; font-weight: 400; }
+.siteporter-inline { display: inline-block; margin: 0 .2rem .2rem 0; }
+.siteporter-scroll { overflow-x: auto; }
+.siteporter td { vertical-align: top; }
+.siteporter progress { width: 10rem; vertical-align: middle; }
+.siteporter [hidden] { display: none !important; }

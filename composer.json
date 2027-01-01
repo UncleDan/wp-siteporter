@@ -1,0 +1,8 @@
+{
+    "name": "uncledan/wp-siteporter",
+    "description": "Moves a whole WordPress site to another server, and keeps encrypted backups of it",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "require": { "php": ">=7.4" },
+    "require-dev": { "phpunit/phpunit": "^9.6" }
+}
